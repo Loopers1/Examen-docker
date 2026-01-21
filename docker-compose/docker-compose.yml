@@ -1,0 +1,31 @@
+services:
+  python_app:
+    build:
+      context: ..
+      dockerfile: docker/python/archivo_beymar.vasquez.a
+      args:
+        VALOR_N: 15
+    networks:
+      - red_examen
+    environment:
+      - NOMBRE_PERSONA=Beymar Vasquez
+
+  mongodb_app:
+    image: mongo:4.4.18
+    networks:
+      - red_examen
+    volumes:
+      - volumen_examen:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password123
+
+networks:
+  red_examen:
+    external: true
+    name: red_beymar.vasquez.a
+
+volumes:
+  volumen_examen:
+    external: true
+    name: volumen_beymar.vasquez.a
